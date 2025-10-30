@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Processing Screen</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@600;700&amp;family=Poppins:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#135bec",
+            "background-light": "#f6f6f8",
+            "background-dark": "#101622",
+            "clinical-blue": "#007AFF",
+            "calm-teal": "#48B2A9",
+            "off-black": "#333333",
+            "light-gray": "#E0E0E0",
+          },
+          fontFamily: {
+            "display": ["Poppins", "sans-serif"],
+            "heading": ["Raleway", "sans-serif"],
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+        },
+      },
+    }
+  </script>
+<style>
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .animate-spin-slow {
+      animation: spin 3s linear infinite;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-display">
+<div class="relative flex h-screen min-h-screen w-full flex-col bg-white group/design-root overflow-hidden">
+<!-- Top App Bar -->
+<div class="flex shrink-0 items-center bg-white p-4 pb-2 justify-between">
+<button class="text-off-black flex size-12 items-center justify-center">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h2 class="font-heading text-off-black text-lg font-bold leading-tight tracking-tight flex-1 text-center pr-12">AI Processing</h2>
+</div>
+<!-- Main Content Area -->
+<div class="flex flex-1 flex-col items-center justify-center px-4 text-center">
+<!-- Central Animation Area -->
+<div class="relative flex h-56 w-56 items-center justify-center mb-8">
+<!-- Spinning Rings -->
+<div class="absolute h-full w-full rounded-full border-4 border-clinical-blue/20"></div>
+<div class="absolute h-40 w-40 rounded-full border-4 border-clinical-blue/40 animate-spin-slow"></div>
+<!-- Central Icon -->
+<div class="flex h-24 w-24 items-center justify-center rounded-full bg-clinical-blue/10">
+<span class="material-symbols-outlined text-5xl text-clinical-blue">neurology</span>
+</div>
+</div>
+<!-- Headline Text -->
+<h3 class="font-heading text-off-black tracking-tight text-2xl font-bold leading-tight pb-2">Analyzing Study Data...</h3>
+<!-- Body Text -->
+<p class="text-off-black/80 text-base font-normal leading-normal pb-3 pt-1 max-w-sm">This may take a moment. Thank you for your patience.</p>
+</div>
+<!-- Progress Bar Section -->
+<div class="w-full p-4 pb-8">
+<div class="flex flex-col gap-3">
+<div class="flex gap-6 justify-between items-center">
+<p class="font-heading text-off-black text-base font-semibold leading-normal">Generating Report...</p>
+<p class="text-off-black/80 text-sm font-normal leading-normal">65%</p>
+</div>
+<div class="w-full rounded-full bg-light-gray h-2">
+<div class="h-2 rounded-full bg-clinical-blue" style="width: 65%;"></div>
+</div>
+</div>
+</div>
+</div>
+</body></html>

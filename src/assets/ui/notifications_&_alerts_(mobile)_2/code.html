@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Patient Details</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@700&amp;family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#FFFFFF",
+                        accent: "#f8b607",
+                        "text-primary": "#1F2937",
+                        "text-secondary": "#6B7280",
+                        "border-color": "#E5E7EB",
+                        "background-light": "#F9FAFB",
+                    },
+                    fontFamily: {
+                        heading: ["Raleway", "sans-serif"],
+                        body: ["Poppins", "sans-serif"],
+                    },
+                },
+            },
+        };
+    </script>
+<style>
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light">
+<div class="w-full max-w-md mx-auto bg-primary min-h-screen flex flex-col">
+<header class="sticky top-0 z-10 flex items-center justify-between p-4 bg-primary border-b border-border-color">
+<button class="flex items-center justify-center w-10 h-10 text-text-primary">
+<span class="material-symbols-outlined">arrow_back_ios_new</span>
+</button>
+<h1 class="text-xl font-bold text-center font-heading text-text-primary">Patient Details</h1>
+<div class="w-10 h-10"></div> 
+</header>
+<main class="flex-grow p-6 space-y-6">
+<div class="space-y-5">
+<div>
+<label class="block text-sm font-medium text-text-secondary mb-1" for="mrn">MRN</label>
+<input class="w-full px-4 py-3 bg-background-light border border-border-color rounded-lg text-text-primary focus:ring-accent focus:border-accent" id="mrn" readonly="" type="text" value="MRN123456789"/>
+</div>
+<div>
+<label class="block text-sm font-medium text-text-secondary mb-1" for="patient-name">Patient Name</label>
+<input class="w-full px-4 py-3 bg-background-light border border-border-color rounded-lg text-text-primary focus:ring-accent focus:border-accent" id="patient-name" readonly="" type="text" value="Johnathan Doe"/>
+</div>
+<div>
+<label class="block text-sm font-medium text-text-secondary mb-1" for="dob">DOB</label>
+<input class="w-full px-4 py-3 bg-background-light border border-border-color rounded-lg text-text-primary focus:ring-accent focus:border-accent" id="dob" readonly="" type="date" value="1968-05-21"/>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<label class="block text-sm font-medium text-text-secondary mb-1" for="age">Age</label>
+<input class="w-full px-4 py-3 bg-background-light border border-border-color rounded-lg text-text-primary focus:ring-accent focus:border-accent" id="age" readonly="" type="number" value="56"/>
+</div>
+<div>
+<label class="block text-sm font-medium text-text-secondary mb-1" for="sex">Sex</label>
+<input class="w-full px-4 py-3 bg-background-light border border-border-color rounded-lg text-text-primary focus:ring-accent focus:border-accent" id="sex" readonly="" type="text" value="Male"/>
+</div>
+</div>
+<div>
+<label class="block text-sm font-medium text-text-secondary mb-1" for="study-date">Study Date</label>
+<input class="w-full px-4 py-3 bg-background-light border border-border-color rounded-lg text-text-primary focus:ring-accent focus:border-accent" id="study-date" readonly="" type="date" value="2024-05-15"/>
+</div>
+</div>
+</main>
+<footer class="p-6 bg-primary border-t border-border-color mt-auto">
+<div class="space-y-4">
+<button class="w-full flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold text-text-primary bg-white border border-border-color rounded-lg shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-accent">
+<span class="material-symbols-outlined text-base">edit</span>
+                    Edit Patient
+                </button>
+<button class="w-full flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold text-white bg-accent rounded-lg shadow-sm hover:bg-yellow-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-accent">
+<span class="material-symbols-outlined text-base">save</span>
+                    Save Details
+                </button>
+</div>
+</footer>
+</div>
+
+</body></html>

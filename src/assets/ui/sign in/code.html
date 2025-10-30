@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sign In</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@700&amp;family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+    </style>
+<script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        accent: '#f8b607',
+                        'text-primary': '#111827',
+                        'text-secondary': '#6B7280',
+                        'border-gray': '#E5E7EB',
+                        'background-white': '#FFFFFF',
+                    },
+                    fontFamily: {
+                        heading: ['Raleway', 'sans-serif'],
+                        body: ['Poppins', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-white font-body">
+<div class="flex flex-col justify-center min-h-screen px-6 py-12 mx-auto bg-background-white max-w-md">
+<div class="w-full">
+<header class="text-center">
+<h1 class="text-4xl font-bold font-heading text-text-primary">Welcome Back</h1>
+<p class="mt-2 text-base text-text-secondary">Sign in to access your dashboard</p>
+</header>
+<main class="mt-10">
+<form action="#" class="space-y-6" method="POST">
+<div>
+<label class="block text-sm font-medium leading-6 text-text-primary" for="email">Email or Username</label>
+<div class="mt-2">
+<input autocomplete="email" class="block w-full rounded-lg border-0 py-3 px-4 text-gray-900 ring-1 ring-inset ring-border-gray placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-accent sm:text-sm sm:leading-6" id="email" name="email" required="" type="email"/>
+</div>
+</div>
+<div>
+<div class="flex items-center justify-between">
+<label class="block text-sm font-medium leading-6 text-text-primary" for="password">Password</label>
+<div class="text-sm">
+<a class="font-semibold text-accent hover:text-yellow-600" href="#">Forgot password?</a>
+</div>
+</div>
+<div class="mt-2">
+<input autocomplete="current-password" class="block w-full rounded-lg border-0 py-3 px-4 text-gray-900 ring-1 ring-inset ring-border-gray placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-accent sm:text-sm sm:leading-6" id="password" name="password" required="" type="password"/>
+</div>
+</div>
+<div>
+<button class="flex w-full justify-center rounded-lg bg-accent px-3 py-3.5 text-sm font-semibold leading-6 text-black shadow-sm hover:bg-yellow-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent" type="submit">Sign In</button>
+</div>
+</form>
+<div class="mt-8">
+<div class="relative">
+<div aria-hidden="true" class="absolute inset-0 flex items-center">
+<div class="w-full border-t border-border-gray"></div>
+</div>
+<div class="relative flex justify-center text-sm">
+<span class="px-2 bg-background-white text-text-secondary">Or continue with</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 mt-6">
+<a class="flex items-center justify-center w-full gap-3 px-4 py-3 bg-white border rounded-lg border-border-gray text-text-primary hover:bg-gray-50" href="#">
+<img alt="Google" class="w-5 h-5" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDrnfkmJ4SLNSfPeYuuOFea38Ec6NSMtbvbzYBZTDmPlPSmwSlhe6yUSBgvZSzMFnvfCdFRGx16_vlVNOibCbtX3vhws5Nhgtqf6WEJit21rszvtFzK_9hc5j90XSAlF0QZwJYrKYwBGXQ3I74xvDlyf5BjWccBbCqO24do3iKqD1VKBN1UdxYwzHC4xD7VAGYFLTBho7shK8KGNKUFPyQI2cpsgmBdv-n8KKhYyMDPi8XkKTgxWGeaiyj6tH8ovl6RSX02u_Cc7g"/>
+<span class="text-sm font-semibold">Google</span>
+</a>
+<a class="flex items-center justify-center w-full gap-3 px-4 py-3 bg-white border rounded-lg border-border-gray text-text-primary hover:bg-gray-50" href="#">
+<img alt="Apple" class="w-5 h-5" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDKcNZgLVcQYNGytIP-nBf42xrhKQW7hmEBOKxB0H0MPSiS1oPWKKE_-dPf7huyMuFmYPcuTuE66aTXbXA4KjfdcxREEur0s7FE0BfTsn2HZa760J6NclCk_T4mirAFIgAGr4rGiL5NVp59df4irf8uHWZm629Ov7iX589rsYcuOsnKguy0i8fLtR5I1Qpwn0wtVPazJp8YiNADYSBY_kbA5ztKJocpTREbEfJ4ArDl6nFWW5pK_aD307m9a0zTjFWGgzJIoprgAg"/>
+<span class="text-sm font-semibold">Apple</span>
+</a>
+</div>
+</div>
+</main>
+</div>
+<footer class="mt-12 text-center">
+<p class="text-sm text-text-secondary">
+                Don't have an account?
+                <a class="font-semibold leading-6 text-accent hover:text-yellow-600" href="#">Sign Up</a>
+</p>
+</footer>
+</div>
+
+</body></html>

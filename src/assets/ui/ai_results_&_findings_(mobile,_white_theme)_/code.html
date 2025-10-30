@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Analysis Results</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@600;700&amp;family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style>
+        .font-heading {
+            font-family: 'Raleway', sans-serif;
+        }
+        .font-body {
+            font-family: 'Poppins', sans-serif;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f8b607",
+                        "background-light": "#FFFFFF",
+                        "background-dark": "#121212",
+                        "text-primary": "#333333",
+                        "text-secondary": "#6c757d",
+                        "severity-high": "#dc3545",
+                        "severity-medium": "#ffc107",
+                        "severity-low": "#28a745",
+                    },
+                    fontFamily: {
+                        "display": ["Poppins", "sans-serif"],
+                        "heading": ["Raleway", "sans-serif"],
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "0.75rem",
+                        "xl": "1rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-body">
+<div class="relative flex min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<!-- Top App Bar -->
+<div class="sticky top-0 z-10 flex items-center bg-background-light dark:bg-background-dark/80 backdrop-blur-sm p-4 pb-3 border-b border-gray-200 dark:border-gray-800">
+<button class="text-text-primary dark:text-gray-200 flex size-10 shrink-0 items-center justify-center rounded-full">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="text-text-primary dark:text-gray-100 text-lg font-bold font-heading leading-tight tracking-tight flex-1 text-center pr-10">AI Analysis Results</h1>
+</div>
+<main class="flex-1 p-4 space-y-6 pb-24">
+<!-- Patient Summary Card -->
+<section>
+<h2 class="text-text-primary dark:text-gray-200 text-lg font-bold font-heading leading-tight tracking-tight mb-3">Patient Summary</h2>
+<div class="bg-gray-50 dark:bg-gray-800/50 rounded-lg p-4">
+<div class="grid grid-cols-[30%_1fr] gap-x-4">
+<div class="col-span-2 grid grid-cols-subgrid border-b border-b-gray-200 dark:border-b-gray-700 py-3">
+<p class="text-text-secondary dark:text-gray-400 text-sm font-normal leading-normal">Patient Name</p>
+<p class="text-text-primary dark:text-gray-200 text-sm font-medium leading-normal text-right">John Doe</p>
+</div>
+<div class="col-span-2 grid grid-cols-subgrid border-b border-b-gray-200 dark:border-b-gray-700 py-3">
+<p class="text-text-secondary dark:text-gray-400 text-sm font-normal leading-normal">Patient ID</p>
+<p class="text-text-primary dark:text-gray-200 text-sm font-medium leading-normal text-right">RAD-123456</p>
+</div>
+<div class="col-span-2 grid grid-cols-subgrid border-b border-b-gray-200 dark:border-b-gray-700 py-3">
+<p class="text-text-secondary dark:text-gray-400 text-sm font-normal leading-normal">Age</p>
+<p class="text-text-primary dark:text-gray-200 text-sm font-medium leading-normal text-right">58</p>
+</div>
+<div class="col-span-2 grid grid-cols-subgrid py-3">
+<p class="text-text-secondary dark:text-gray-400 text-sm font-normal leading-normal">Gender</p>
+<p class="text-text-primary dark:text-gray-200 text-sm font-medium leading-normal text-right">Male</p>
+</div>
+</div>
+</div>
+</section>
+<!-- AI-Predicted Labels Section -->
+<section>
+<h2 class="text-text-primary dark:text-gray-200 text-lg font-bold font-heading leading-tight tracking-tight mb-3">AI-Predicted Labels</h2>
+<div class="flex flex-col gap-3">
+<div class="flex items-center justify-between rounded-lg bg-severity-high/10 dark:bg-severity-high/20 p-4 border border-severity-high/30">
+<div class="flex-1">
+<p class="text-text-primary dark:text-gray-100 text-base font-semibold leading-normal">Pneumonia</p>
+<p class="text-text-secondary dark:text-gray-300 text-sm">85% Probability</p>
+</div>
+<div class="flex h-7 items-center justify-center gap-x-2 rounded-full bg-severity-high px-3">
+<p class="text-white text-xs font-bold uppercase tracking-wider">High</p>
+</div>
+</div>
+<div class="flex items-center justify-between rounded-lg bg-severity-medium/10 dark:bg-severity-medium/20 p-4 border border-severity-medium/30">
+<div class="flex-1">
+<p class="text-text-primary dark:text-gray-100 text-base font-semibold leading-normal">Nodules</p>
+<p class="text-text-secondary dark:text-gray-300 text-sm">45% Probability</p>
+</div>
+<div class="flex h-7 items-center justify-center gap-x-2 rounded-full bg-severity-medium px-3">
+<p class="text-black text-xs font-bold uppercase tracking-wider">Medium</p>
+</div>
+</div>
+<div class="flex items-center justify-between rounded-lg bg-severity-low/10 dark:bg-severity-low/20 p-4 border border-severity-low/30">
+<div class="flex-1">
+<p class="text-text-primary dark:text-gray-100 text-base font-semibold leading-normal">Cardiomegaly</p>
+<p class="text-text-secondary dark:text-gray-300 text-sm">15% Probability</p>
+</div>
+<div class="flex h-7 items-center justify-center gap-x-2 rounded-full bg-severity-low px-3">
+<p class="text-white text-xs font-bold uppercase tracking-wider">Low</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Findings Summary Card -->
+<section>
+<div class="flex items-center justify-between mb-3">
+<h2 class="text-text-primary dark:text-gray-200 text-lg font-bold font-heading leading-tight tracking-tight">Findings Summary</h2>
+<div class="flex items-center gap-2">
+<button class="flex size-8 items-center justify-center rounded-full bg-gray-100 dark:bg-gray-800 text-text-secondary dark:text-gray-400">
+<span class="material-symbols-outlined text-base">language</span>
+</button>
+<button class="flex size-8 items-center justify-center rounded-full bg-gray-100 dark:bg-gray-800 text-text-secondary dark:text-gray-400">
+<span class="material-symbols-outlined text-base">volume_up</span>
+</button>
+</div>
+</div>
+<div class="bg-gray-50 dark:bg-gray-800/50 rounded-lg p-4">
+<p class="text-text-secondary dark:text-gray-300 text-sm leading-relaxed">
+                        The analysis indicates a high probability of pneumonia, characterized by notable opacity in the lower lobe of the right lung. Several small, indeterminate pulmonary nodules are observed, requiring follow-up. Cardiac silhouette appears within normal size limits.
+                        <a class="text-primary font-semibold ml-1" href="#">Read More</a>
+</p>
+</div>
+</section>
+<!-- Accuracy Rate Component -->
+<section>
+<h2 class="text-text-primary dark:text-gray-200 text-lg font-bold font-heading leading-tight tracking-tight mb-3">Model Confidence</h2>
+<div class="bg-gray-50 dark:bg-gray-800/50 rounded-lg p-4 flex items-center gap-4">
+<div class="relative size-16">
+<svg class="size-full" height="36" viewbox="0 0 36 36" width="36" xmlns="http://www.w3.org/2000/svg">
+<circle class="stroke-current text-gray-200 dark:text-gray-700" cx="18" cy="18" fill="none" r="16" stroke-width="3"></circle>
+<circle class="stroke-current text-primary" cx="18" cy="18" fill="none" r="16" stroke-dasharray="96" stroke-dashoffset="12" stroke-linecap="round" stroke-width="3" transform="rotate(-90 18 18)"></circle>
+</svg>
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="text-base font-bold text-text-primary dark:text-gray-100">88%</span>
+</div>
+</div>
+<div>
+<p class="text-text-primary dark:text-gray-200 font-semibold">High Accuracy</p>
+<p class="text-text-secondary dark:text-gray-400 text-sm">Overall confidence for this analysis.</p>
+</div>
+</div>
+</section>
+</main>
+<!-- RAG Bot FAB -->
+<div class="fixed bottom-24 right-4 z-20">
+<button class="flex items-center justify-center size-14 bg-text-primary dark:bg-gray-200 rounded-full shadow-lg text-white dark:text-text-primary">
+<span class="material-symbols-outlined text-2xl">smart_toy</span>
+</button>
+</div>
+<!-- Conditional CTA Button -->
+<div class="fixed bottom-0 left-0 right-0 p-4 bg-background-light dark:bg-background-dark/80 backdrop-blur-sm border-t border-gray-200 dark:border-gray-800">
+<button class="flex h-12 w-full items-center justify-center gap-x-2 rounded-lg bg-primary px-6 shadow-md">
+<span class="material-symbols-outlined text-black">stethoscope</span>
+<p class="text-black text-base font-semibold leading-normal">Suggest Nearby Doctor</p>
+</button>
+</div>
+</div>
+</body></html>

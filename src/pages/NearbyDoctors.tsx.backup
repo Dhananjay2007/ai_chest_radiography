@@ -1,0 +1,432 @@
+import { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
+
+interface Doctor {
+  id: string;
+  name: string;
+  specialization: string;
+  hospital: string;
+  distance: string;
+  rating: number;
+  experience: string;
+  availability: string[];
+  timing: string;
+  phone: string;
+  address: string;
+  image: string;
+}
+
+const NearbyDoctors = () => {
+  const navigate = useNavigate();
+  const [locationPermission, setLocationPermission] = useState<'pending' | 'granted' | 'denied'>('pending');
+  const [selectedDoctor, setSelectedDoctor] = useState<Doctor | null>(null);
+  const [userLocation, setUserLocation] = useState<{lat: number, lng: number, address: string} | null>(null);
+  const [loading, setLoading] = useState(false);
+
+  // Mock doctors data - Replace with real API later
+  const doctors: Doctor[] = [
+    {
+      id: '1',
+      name: 'Dr. Rajesh Kumar',
+      specialization: 'Pulmonologist',
+      hospital: 'City Medical Center',
+      distance: '1.2 km',
+      rating: 4.8,
+      experience: '15 years',
+      availability: ['Mon', 'Wed', 'Fri'],
+      timing: '9:00 AM - 5:00 PM',
+      phone: '+91 98765 43210',
+      address: 'MG Road, Bangalore - 560001',
+      image: '👨‍⚕️'
+    },
+    {
+      id: '2',
+      name: 'Dr. Priya Sharma',
+      specialization: 'Infectious Disease Specialist',
+      hospital: 'Apollo Hospital',
+      distance: '2.5 km',
+      rating: 4.9,
+      experience: '12 years',
+      availability: ['Tue', 'Thu', 'Sat'],
+      timing: '10:00 AM - 6:00 PM',
+      phone: '+91 98765 43211',
+      address: 'Brigade Road, Bangalore - 560025',
+      image: '👩‍⚕️'
+    },
+    {
+      id: '3',
+      name: 'Dr. Arun Patel',
+      specialization: 'Chest Physician',
+      hospital: 'Fortis Hospital',
+      distance: '3.8 km',
+      rating: 4.7,
+      experience: '20 years',
+      availability: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'],
+      timing: '8:00 AM - 4:00 PM',
+      phone: '+91 98765 43212',
+      address: 'Bannerghatta Road, Bangalore - 560076',
+      image: '👨‍⚕️'
+    },
+    {
+      id: '4',
+      name: 'Dr. Kavitha Reddy',
+      specialization: 'Pulmonologist',
+      hospital: 'Manipal Hospital',
+      distance: '4.2 km',
+      rating: 4.6,
+      experience: '10 years',
+      availability: ['Wed', 'Thu', 'Fri', 'Sat'],
+      timing: '11:00 AM - 7:00 PM',
+      phone: '+91 98765 43213',
+      address: 'HAL Airport Road, Bangalore - 560017',
+      image: '👩‍⚕️'
+    },
+    {
+      id: '5',
+      name: 'Dr. Suresh Iyer',
+      specialization: 'Respiratory Medicine',
+      hospital: 'Columbia Asia Hospital',
+      distance: '5.1 km',
+      rating: 4.8,
+      experience: '18 years',
+      availability: ['Mon', 'Wed', 'Fri', 'Sat'],
+      timing: '9:30 AM - 5:30 PM',
+      phone: '+91 98765 43214',
+      address: 'Whitefield, Bangalore - 560066',
+      image: '👨‍⚕️'
+    }
+  ];
+
+  useEffect(() => {
+    // Request real location permission
+    if (locationPermission === 'pending') {
+      setLoading(true);
+      
+      if ('geolocation' in navigator) {
+        navigator.geolocation.getCurrentPosition(
+          async (position) => {
+            const { latitude, longitude } = position.coords;
+            setLocationPermission('granted');
+            
+            // Reverse geocode to get address
+            try {
+              const response = await fetch(
+                `https://nominatim.openstreetmap.org/reverse?format=json&lat=${latitude}&lon=${longitude}`
+              );
+              const data = await response.json();
+              const landmark = data.address?.suburb || data.address?.neighbourhood || data.address?.city || 'your location';
+              
+              setUserLocation({
+                lat: latitude,
+                lng: longitude,
+                address: `${landmark}, ${data.address?.city || ''}, ${data.address?.state || ''}`
+              });
+            } catch (error) {
+              console.error('Error getting address:', error);
+              setUserLocation({
+                lat: latitude,
+                lng: longitude,
+                address: 'Your current location'
+              });
+            }
+            setLoading(false);
+          },
+          (error) => {
+            console.error('Location error:', error);
+            setLocationPermission('denied');
+            setLoading(false);
+          }
+        );
+      } else {
+        setLocationPermission('denied');
+        setLoading(false);
+      }
+    }
+  }, [locationPermission]);
+
+  const getDayColor = (day: string) => {
+    const today = new Date().toLocaleDateString('en-US', { weekday: 'short' });
+    return day === today ? 'bg-blue-600 text-white' : 'bg-gray-100 text-gray-600';
+  };
+
+  return (
+    <div className="relative flex min-h-screen w-full flex-col bg-white">
+      {/* Top App Bar */}
+      <div className="sticky top-0 z-10 flex items-center bg-white/80 backdrop-blur-sm p-4 pb-3 border-b border-gray-200">
+        <button
+          onClick={() => navigate(-1)}
+          className="text-gray-900 flex size-10 shrink-0 items-center justify-center rounded-full hover:bg-gray-100"
+        >
+          <span className="material-symbols-outlined">arrow_back</span>
+        </button>
+        <h1 className="text-gray-900 text-lg font-bold font-heading leading-tight tracking-tight flex-1 text-center pr-10">
+          Nearby Specialists
+        </h1>
+      </div>
+
+      <main className="flex-1 p-4 space-y-4 pb-6">
+        {/* Location Status */}
+        {locationPermission === 'denied' && (
+          <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4 flex items-start gap-3">
+            <span className="material-symbols-outlined text-yellow-600 text-2xl">location_off</span>
+            <div>
+              <p className="text-gray-900 font-semibold text-sm">Location Access Denied</p>
+              <p className="text-gray-600 text-xs mt-1">
+                Showing doctors based on default location. Enable location for accurate results.
+              </p>
+            </div>
+          </div>
+        )}
+
+        {locationPermission === 'granted' && userLocation && (
+          <div className="bg-blue-50 border border-blue-200 rounded-lg p-3 flex items-start gap-3">
+            <span className="material-symbols-outlined text-blue-600">location_on</span>
+            <div className="flex-1">
+              <p className="text-gray-900 font-semibold text-sm">📍 You are here</p>
+              <p className="text-gray-600 text-xs mt-1">{userLocation.address}</p>
+              <p className="text-blue-600 text-xs mt-1">
+                Lat: {userLocation.lat.toFixed(4)}, Lng: {userLocation.lng.toFixed(4)}
+              </p>
+            </div>
+          </div>
+        )}
+        
+        {loading && (
+          <div className="bg-gray-50 border border-gray-200 rounded-lg p-4 flex items-center justify-center gap-3">
+            <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-blue-600"></div>
+            <span className="text-gray-600 text-sm">Getting your location...</span>
+          </div>
+        )}
+
+        {/* Filter Pills */}
+        <div className="flex gap-2 overflow-x-auto pb-2">
+          <button className="px-4 py-2 rounded-full bg-blue-600 text-white text-sm font-medium whitespace-nowrap">
+            All Specialists
+          </button>
+          <button className="px-4 py-2 rounded-full bg-gray-100 text-gray-700 text-sm font-medium whitespace-nowrap">
+            Pulmonologist
+          </button>
+          <button className="px-4 py-2 rounded-full bg-gray-100 text-gray-700 text-sm font-medium whitespace-nowrap">
+            Available Now
+          </button>
+          <button className="px-4 py-2 rounded-full bg-gray-100 text-gray-700 text-sm font-medium whitespace-nowrap">
+            Top Rated
+          </button>
+        </div>
+
+        {/* Doctors List */}
+        <div className="space-y-4">
+          {doctors.map((doctor) => (
+            <div
+              key={doctor.id}
+              className="bg-white border border-gray-200 rounded-xl p-4 shadow-sm hover:shadow-md transition-shadow"
+            >
+              {/* Doctor Header */}
+              <div className="flex items-start gap-4">
+                <div className="flex size-16 items-center justify-center rounded-full bg-blue-50 text-4xl">
+                  {doctor.image}
+                </div>
+                <div className="flex-1">
+                  <h3 className="text-gray-900 font-bold text-base">{doctor.name}</h3>
+                  <p className="text-blue-600 text-sm font-medium">{doctor.specialization}</p>
+                  <div className="flex items-center gap-4 mt-2">
+                    <div className="flex items-center gap-1">
+                      <span className="material-symbols-outlined text-yellow-500 text-sm">star</span>
+                      <span className="text-gray-700 text-sm font-medium">{doctor.rating}</span>
+                    </div>
+                    <span className="text-gray-500 text-xs">•</span>
+                    <span className="text-gray-600 text-sm">{doctor.experience}</span>
+                  </div>
+                </div>
+                <div className="flex flex-col items-end">
+                  <span className="text-gray-900 text-sm font-bold">{doctor.distance}</span>
+                  <span className="text-gray-500 text-xs">away</span>
+                </div>
+              </div>
+
+              {/* Hospital & Timing */}
+              <div className="mt-3 space-y-2">
+                <div className="flex items-center gap-2">
+                  <span className="material-symbols-outlined text-gray-500 text-sm">local_hospital</span>
+                  <span className="text-gray-700 text-sm">{doctor.hospital}</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="material-symbols-outlined text-gray-500 text-sm">schedule</span>
+                  <span className="text-gray-700 text-sm">{doctor.timing}</span>
+                </div>
+              </div>
+
+              {/* Availability Days */}
+              <div className="mt-3">
+                <p className="text-gray-600 text-xs mb-2">Available Days:</p>
+                <div className="flex gap-2">
+                  {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((day) => (
+                    <div
+                      key={day}
+                      className={`flex size-10 items-center justify-center rounded-full text-xs font-bold ${
+                        doctor.availability.includes(day)
+                          ? getDayColor(day)
+                          : 'bg-gray-50 text-gray-300'
+                      }`}
+                    >
+                      {day[0]}
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Action Buttons */}
+              <div className="mt-4 flex gap-2">
+                <button
+                  onClick={() => setSelectedDoctor(doctor)}
+                  className="flex-1 flex items-center justify-center gap-2 h-10 rounded-lg bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700"
+                >
+                  <span className="material-symbols-outlined text-sm">info</span>
+                  View Details
+                </button>
+                <button
+                  onClick={() => window.open(`tel:${doctor.phone}`)}
+                  className="flex items-center justify-center h-10 w-10 rounded-lg border-2 border-blue-600 text-blue-600 hover:bg-blue-50"
+                >
+                  <span className="material-symbols-outlined text-sm">call</span>
+                </button>
+                <button
+                  onClick={() => window.open(`https://maps.google.com/?q=${encodeURIComponent(doctor.address)}`)}
+                  className="flex items-center justify-center h-10 w-10 rounded-lg border-2 border-blue-600 text-blue-600 hover:bg-blue-50"
+                >
+                  <span className="material-symbols-outlined text-sm">directions</span>
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      </main>
+
+      {/* Doctor Details Modal */}
+      {selectedDoctor && (
+        <div className="fixed inset-0 z-50 flex items-end bg-black/50" onClick={() => setSelectedDoctor(null)}>
+          <div
+            className="w-full rounded-t-3xl bg-white shadow-2xl max-h-[80vh] overflow-y-auto"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Modal Header */}
+            <div className="sticky top-0 bg-white border-b p-4 flex items-center justify-between rounded-t-3xl">
+              <h2 className="text-gray-900 text-lg font-bold">Doctor Details</h2>
+              <button
+                onClick={() => setSelectedDoctor(null)}
+                className="flex size-8 items-center justify-center rounded-full bg-gray-100 hover:bg-gray-200"
+              >
+                <span className="material-symbols-outlined text-gray-600">close</span>
+              </button>
+            </div>
+
+            {/* Modal Content */}
+            <div className="p-6 space-y-6">
+              {/* Doctor Info */}
+              <div className="flex items-start gap-4">
+                <div className="flex size-20 items-center justify-center rounded-full bg-blue-50 text-5xl">
+                  {selectedDoctor.image}
+                </div>
+                <div className="flex-1">
+                  <h3 className="text-gray-900 font-bold text-xl">{selectedDoctor.name}</h3>
+                  <p className="text-blue-600 text-base font-medium mt-1">{selectedDoctor.specialization}</p>
+                  <div className="flex items-center gap-2 mt-2">
+                    <div className="flex items-center gap-1">
+                      <span className="material-symbols-outlined text-yellow-500 text-base">star</span>
+                      <span className="text-gray-700 text-base font-medium">{selectedDoctor.rating}</span>
+                    </div>
+                    <span className="text-gray-400">•</span>
+                    <span className="text-gray-600 text-sm">{selectedDoctor.experience} experience</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Details Grid */}
+              <div className="space-y-4">
+                <div className="bg-gray-50 rounded-lg p-4">
+                  <div className="flex items-center gap-2 mb-1">
+                    <span className="material-symbols-outlined text-blue-600">local_hospital</span>
+                    <span className="text-gray-900 font-semibold">Hospital</span>
+                  </div>
+                  <p className="text-gray-700 ml-8">{selectedDoctor.hospital}</p>
+                </div>
+
+                <div className="bg-gray-50 rounded-lg p-4">
+                  <div className="flex items-center gap-2 mb-1">
+                    <span className="material-symbols-outlined text-blue-600">location_on</span>
+                    <span className="text-gray-900 font-semibold">Address</span>
+                  </div>
+                  <p className="text-gray-700 ml-8">{selectedDoctor.address}</p>
+                  <p className="text-blue-600 text-sm ml-8 mt-1">{selectedDoctor.distance} from your location</p>
+                </div>
+
+                <div className="bg-gray-50 rounded-lg p-4">
+                  <div className="flex items-center gap-2 mb-1">
+                    <span className="material-symbols-outlined text-blue-600">schedule</span>
+                    <span className="text-gray-900 font-semibold">Timings</span>
+                  </div>
+                  <p className="text-gray-700 ml-8">{selectedDoctor.timing}</p>
+                </div>
+
+                <div className="bg-gray-50 rounded-lg p-4">
+                  <div className="flex items-center gap-2 mb-2">
+                    <span className="material-symbols-outlined text-blue-600">calendar_month</span>
+                    <span className="text-gray-900 font-semibold">Available Days</span>
+                  </div>
+                  <div className="flex gap-2 ml-8">
+                    {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((day) => (
+                      <div
+                        key={day}
+                        className={`flex size-12 items-center justify-center rounded-lg text-sm font-bold ${
+                          selectedDoctor.availability.includes(day)
+                            ? getDayColor(day)
+                            : 'bg-gray-100 text-gray-300'
+                        }`}
+                      >
+                        {day}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="bg-gray-50 rounded-lg p-4">
+                  <div className="flex items-center gap-2 mb-1">
+                    <span className="material-symbols-outlined text-blue-600">call</span>
+                    <span className="text-gray-900 font-semibold">Contact</span>
+                  </div>
+                  <p className="text-gray-700 ml-8">{selectedDoctor.phone}</p>
+                </div>
+              </div>
+
+              {/* Action Buttons */}
+              <div className="flex gap-3 pt-2">
+                <button
+                  onClick={() => {
+                    window.open(`tel:${selectedDoctor.phone}`);
+                    setSelectedDoctor(null);
+                  }}
+                  className="flex-1 flex items-center justify-center gap-2 h-12 rounded-lg bg-blue-600 text-white font-semibold hover:bg-blue-700"
+                >
+                  <span className="material-symbols-outlined">call</span>
+                  Call Now
+                </button>
+                <button
+                  onClick={() => {
+                    window.open(`https://maps.google.com/?q=${encodeURIComponent(selectedDoctor.address)}`);
+                    setSelectedDoctor(null);
+                  }}
+                  className="flex-1 flex items-center justify-center gap-2 h-12 rounded-lg border-2 border-blue-600 text-blue-600 font-semibold hover:bg-blue-50"
+                >
+                  <span className="material-symbols-outlined">directions</span>
+                  Get Directions
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default NearbyDoctors;

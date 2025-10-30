@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Settings - AI Radiologist</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@700&amp;family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<style>
+        .font-raleway { font-family: 'Raleway', sans-serif; }
+        .font-poppins { font-family: 'Poppins', sans-serif; }
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: #007BFF;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #007BFF;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#007BFF",
+                        "background-light": "#FFFFFF",
+                        "background-dark": "#101922",
+                        "card-light": "#F8F9FA",
+                        "card-dark": "#1A242E",
+                        "text-primary-light": "#212529",
+                        "text-primary-dark": "#F8F9FA",
+                        "text-secondary-light": "#6C757D",
+                        "text-secondary-dark": "#9DA9B5",
+                        "destructive": "#DC3545",
+                    },
+                    fontFamily: {
+                        "display": ["Poppins", "sans-serif"],
+                        "heading": ["Raleway", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "0.75rem",
+                        "xl": "1rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-text-primary-light dark:text-text-primary-dark">
+<div class="relative flex min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<!-- Top App Bar -->
+<header class="sticky top-0 z-10 flex items-center bg-background-light dark:bg-background-dark p-4 border-b border-gray-200 dark:border-gray-800">
+<button class="flex size-10 shrink-0 items-center justify-center text-text-primary-light dark:text-text-primary-dark">
+<span class="material-symbols-outlined text-2xl">arrow_back</span>
+</button>
+<h1 class="font-heading text-xl font-bold flex-1 text-center pr-10">Settings</h1>
+</header>
+<main class="flex-1 p-4 space-y-6">
+<!-- Account Settings Section -->
+<section class="bg-card-light dark:bg-card-dark rounded-lg overflow-hidden">
+<div class="flex items-center gap-4 px-4 pt-4 pb-2">
+<span class="material-symbols-outlined text-primary text-xl">person</span>
+<h2 class="font-heading text-lg font-bold leading-tight tracking-[-0.015em]">Account Settings</h2>
+</div>
+<div class="divide-y divide-gray-200 dark:divide-gray-700">
+<a class="flex items-center gap-4 px-4 min-h-[56px] justify-between hover:bg-gray-100 dark:hover:bg-gray-800/50 transition-colors" href="#">
+<p class="text-base font-normal leading-normal flex-1 truncate">Profile Information</p>
+<div class="shrink-0 text-text-secondary-light dark:text-text-secondary-dark">
+<span class="material-symbols-outlined text-2xl">chevron_right</span>
+</div>
+</a>
+<a class="flex items-center gap-4 px-4 min-h-[56px] justify-between hover:bg-gray-100 dark:hover:bg-gray-800/50 transition-colors" href="#">
+<p class="text-base font-normal leading-normal flex-1 truncate">Change Password</p>
+<div class="shrink-0 text-text-secondary-light dark:text-text-secondary-dark">
+<span class="material-symbols-outlined text-2xl">chevron_right</span>
+</div>
+</a>
+</div>
+</section>
+<!-- Notification Preferences Section -->
+<section class="bg-card-light dark:bg-card-dark rounded-lg overflow-hidden">
+<div class="flex items-center gap-4 px-4 pt-4 pb-2">
+<span class="material-symbols-outlined text-primary text-xl">notifications</span>
+<h2 class="font-heading text-lg font-bold leading-tight tracking-[-0.015em]">Notification Preferences</h2>
+</div>
+<div class="divide-y divide-gray-200 dark:divide-gray-700">
+<div class="flex items-center gap-4 px-4 min-h-[56px] justify-between">
+<p class="text-base font-normal leading-normal flex-1 truncate">Push Notifications</p>
+<div class="relative inline-flex cursor-pointer items-center">
+<input checked="" class="peer sr-only toggle-checkbox" id="push-toggle" type="checkbox"/>
+<div class="h-6 w-11 rounded-full bg-gray-300 dark:bg-gray-600 after:absolute after:top-0.5 after:left-0.5 after:h-5 after:w-5 after:rounded-full after:bg-white after:shadow after:transition-all after:duration-300 peer-checked:bg-primary peer-checked:after:translate-x-full"></div>
+</div>
+</div>
+<div class="flex items-center gap-4 px-4 min-h-[56px] justify-between">
+<p class="text-base font-normal leading-normal flex-1 truncate">Email Notifications</p>
+<div class="relative inline-flex cursor-pointer items-center">
+<input class="peer sr-only toggle-checkbox" id="email-toggle" type="checkbox"/>
+<div class="h-6 w-11 rounded-full bg-gray-300 dark:bg-gray-600 after:absolute after:top-0.5 after:left-0.5 after:h-5 after:w-5 after:rounded-full after:bg-white after:shadow after:transition-all after:duration-300 peer-checked:bg-primary peer-checked:after:translate-x-full"></div>
+</div>
+</div>
+<div class="flex items-center gap-4 px-4 min-h-[56px] justify-between">
+<p class="text-base font-normal leading-normal flex-1 truncate">In-App Alerts</p>
+<div class="relative inline-flex cursor-pointer items-center">
+<input checked="" class="peer sr-only toggle-checkbox" id="in-app-toggle" type="checkbox"/>
+<div class="h-6 w-11 rounded-full bg-gray-300 dark:bg-gray-600 after:absolute after:top-0.5 after:left-0.5 after:h-5 after:w-5 after:rounded-full after:bg-white after:shadow after:transition-all after:duration-300 peer-checked:bg-primary peer-checked:after:translate-x-full"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Language & Accessibility Section -->
+<section class="bg-card-light dark:bg-card-dark rounded-lg overflow-hidden">
+<div class="flex items-center gap-4 px-4 pt-4 pb-2">
+<span class="material-symbols-outlined text-primary text-xl">language</span>
+<h2 class="font-heading text-lg font-bold leading-tight tracking-[-0.015em]">Language &amp; Accessibility</h2>
+</div>
+<div class="divide-y divide-gray-200 dark:divide-gray-700">
+<a class="flex items-center gap-4 px-4 min-h-[56px] justify-between hover:bg-gray-100 dark:hover:bg-gray-800/50 transition-colors" href="#">
+<p class="text-base font-normal leading-normal">App Language</p>
+<div class="flex items-center gap-2 shrink-0">
+<p class="text-base font-normal text-text-secondary-light dark:text-text-secondary-dark">English</p>
+<span class="material-symbols-outlined text-2xl text-text-secondary-light dark:text-text-secondary-dark">chevron_right</span>
+</div>
+</a>
+<div class="flex items-center gap-4 px-4 min-h-[56px] justify-between">
+<p class="text-base font-normal leading-normal flex-1 truncate">Voice Output for Translations</p>
+<div class="relative inline-flex cursor-pointer items-center">
+<input class="peer sr-only toggle-checkbox" id="voice-toggle" type="checkbox"/>
+<div class="h-6 w-11 rounded-full bg-gray-300 dark:bg-gray-600 after:absolute after:top-0.5 after:left-0.5 after:h-5 after:w-5 after:rounded-full after:bg-white after:shadow after:transition-all after:duration-300 peer-checked:bg-primary peer-checked:after:translate-x-full"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Support & Legal Section -->
+<section class="bg-card-light dark:bg-card-dark rounded-lg overflow-hidden">
+<div class="flex items-center gap-4 px-4 pt-4 pb-2">
+<span class="material-symbols-outlined text-primary text-xl">help_outline</span>
+<h2 class="font-heading text-lg font-bold leading-tight tracking-[-0.015em]">Support &amp; Legal</h2>
+</div>
+<div class="divide-y divide-gray-200 dark:divide-gray-700">
+<a class="flex items-center gap-4 px-4 min-h-[56px] justify-between hover:bg-gray-100 dark:hover:bg-gray-800/50 transition-colors" href="#">
+<p class="text-base font-normal leading-normal flex-1 truncate">Help Center</p>
+<div class="shrink-0 text-text-secondary-light dark:text-text-secondary-dark">
+<span class="material-symbols-outlined text-2xl">chevron_right</span>
+</div>
+</a>
+<a class="flex items-center gap-4 px-4 min-h-[56px] justify-between hover:bg-gray-100 dark:hover:bg-gray-800/50 transition-colors" href="#">
+<p class="text-base font-normal leading-normal flex-1 truncate">Terms of Service</p>
+<div class="shrink-0 text-text-secondary-light dark:text-text-secondary-dark">
+<span class="material-symbols-outlined text-2xl">chevron_right</span>
+</div>
+</a>
+<a class="flex items-center gap-4 px-4 min-h-[56px] justify-between hover:bg-gray-100 dark:hover:bg-gray-800/50 transition-colors" href="#">
+<p class="text-base font-normal leading-normal flex-1 truncate">Privacy Policy</p>
+<div class="shrink-0 text-text-secondary-light dark:text-text-secondary-dark">
+<span class="material-symbols-outlined text-2xl">chevron_right</span>
+</div>
+</a>
+</div>
+</section>
+<!-- Log Out Button -->
+<div class="pt-4">
+<button class="w-full flex items-center justify-center gap-2 rounded-lg bg-red-50 dark:bg-red-900/20 px-4 py-3 text-destructive font-semibold transition-colors hover:bg-red-100 dark:hover:bg-red-900/40">
+<span class="material-symbols-outlined">logout</span>
+<span>Log Out</span>
+</button>
+</div>
+<!-- App Version -->
+<footer class="pt-2 pb-6">
+<p class="text-center text-sm text-text-secondary-light dark:text-text-secondary-dark">Version 1.0.2</p>
+</footer>
+</main>
+</div>
+</body></html>

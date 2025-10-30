@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Analysis Results</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@600;700&amp;family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style>
+        .font-heading {
+            font-family: 'Raleway', sans-serif;
+        }
+        .font-body {
+            font-family: 'Poppins', sans-serif;
+        }
+        .peer:checked ~ .peer-checked\:block {
+            display: block;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f8b607",
+                        "background-light": "#FFFFFF",
+                        "background-dark": "#121212",
+                        "text-primary": "#333333",
+                        "text-secondary": "#6c757d",
+                        "severity-high": "#dc3545",
+                        "severity-medium": "#ffc107",
+                        "severity-low": "#28a745",
+                    },
+                    fontFamily: {
+                        "display": ["Poppins", "sans-serif"],
+                        "heading": ["Raleway", "sans-serif"],
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "0.75rem",
+                        "xl": "1rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-body">
+<div class="relative flex min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<div class="sticky top-0 z-10 flex items-center bg-background-light dark:bg-background-dark/80 backdrop-blur-sm p-4 pb-3 border-b border-gray-200 dark:border-gray-800">
+<button class="text-text-primary dark:text-gray-200 flex size-10 shrink-0 items-center justify-center rounded-full">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="text-text-primary dark:text-gray-100 text-lg font-bold font-heading leading-tight tracking-tight flex-1 text-center pr-10">AI Analysis Results</h1>
+</div>
+<main class="flex-1 p-4 space-y-6 pb-24">
+<section>
+<h2 class="text-text-primary dark:text-gray-200 text-lg font-bold font-heading leading-tight tracking-tight mb-3">Patient Summary</h2>
+<div class="bg-gray-50 dark:bg-gray-800/50 rounded-lg p-4">
+<div class="grid grid-cols-[30%_1fr] gap-x-4">
+<div class="col-span-2 grid grid-cols-subgrid border-b border-b-gray-200 dark:border-b-gray-700 py-3">
+<p class="text-text-secondary dark:text-gray-400 text-sm font-normal leading-normal">Patient Name</p>
+<p class="text-text-primary dark:text-gray-200 text-sm font-medium leading-normal text-right">John Doe</p>
+</div>
+<div class="col-span-2 grid grid-cols-subgrid border-b border-b-gray-200 dark:border-b-gray-700 py-3">
+<p class="text-text-secondary dark:text-gray-400 text-sm font-normal leading-normal">Patient ID</p>
+<p class="text-text-primary dark:text-gray-200 text-sm font-medium leading-normal text-right">RAD-123456</p>
+</div>
+<div class="col-span-2 grid grid-cols-subgrid border-b border-b-gray-200 dark:border-b-gray-700 py-3">
+<p class="text-text-secondary dark:text-gray-400 text-sm font-normal leading-normal">Age</p>
+<p class="text-text-primary dark:text-gray-200 text-sm font-medium leading-normal text-right">58</p>
+</div>
+<div class="col-span-2 grid grid-cols-subgrid py-3">
+<p class="text-text-secondary dark:text-gray-400 text-sm font-normal leading-normal">Gender</p>
+<p class="text-text-primary dark:text-gray-200 text-sm font-medium leading-normal text-right">Male</p>
+</div>
+</div>
+</div>
+</section>
+<section>
+<h2 class="text-text-primary dark:text-gray-200 text-lg font-bold font-heading leading-tight tracking-tight mb-3">Primary Finding</h2>
+<div class="flex flex-col gap-3 rounded-xl bg-severity-high/10 dark:bg-severity-high/20 p-4 border border-severity-high/30">
+<div class="flex items-center justify-between">
+<p class="text-severity-high text-sm font-bold uppercase tracking-wider">High Severity</p>
+<span class="material-symbols-outlined text-severity-high">arrow_forward_ios</span>
+</div>
+<div class="text-center py-4">
+<p class="text-3xl font-bold font-heading text-text-primary dark:text-gray-100">Pneumonia</p>
+<p class="text-text-secondary dark:text-gray-300 text-base mt-1">85% Probability</p>
+</div>
+<div class="flex justify-end">
+<a class="text-primary text-sm font-semibold" href="#">View other findings</a>
+</div>
+</div>
+</section>
+<section>
+<div class="flex items-center justify-between mb-3">
+<h2 class="text-text-primary dark:text-gray-200 text-lg font-bold font-heading leading-tight tracking-tight">Findings Summary</h2>
+<div class="flex items-center gap-2">
+<button class="flex size-8 items-center justify-center rounded-full bg-gray-100 dark:bg-gray-800 text-text-secondary dark:text-gray-400">
+<span class="material-symbols-outlined text-base">language</span>
+</button>
+<button class="flex size-8 items-center justify-center rounded-full bg-gray-100 dark:bg-gray-800 text-text-secondary dark:text-gray-400">
+<span class="material-symbols-outlined text-base">volume_up</span>
+</button>
+</div>
+</div>
+<div class="bg-gray-50 dark:bg-gray-800/50 rounded-lg p-4">
+<p class="text-text-secondary dark:text-gray-300 text-sm leading-relaxed"> The analysis indicates a high probability of pneumonia, characterized by notable opacity in the lower lobe of the right lung. Several small, indeterminate pulmonary nodules are observed, requiring follow-up. Cardiac silhouette appears within normal size limits. <a class="text-primary font-semibold ml-1" href="#">Read More</a>
+</p>
+</div>
+</section>
+<section>
+<h2 class="text-text-primary dark:text-gray-200 text-lg font-bold font-heading leading-tight tracking-tight mb-3">Model Confidence</h2>
+<div class="bg-gray-50 dark:bg-gray-800/50 rounded-lg p-4 flex items-center gap-4">
+<div class="relative size-16">
+<svg class="size-full" height="36" viewBox="0 0 36 36" width="36" xmlns="http://www.w3.org/2000/svg">
+<circle class="stroke-current text-gray-200 dark:text-gray-700" cx="18" cy="18" fill="none" r="16" stroke-width="3"></circle>
+<circle class="stroke-current text-primary" cx="18" cy="18" fill="none" r="16" stroke-dasharray="96" stroke-dashoffset="12" stroke-linecap="round" stroke-width="3" transform="rotate(-90 18 18)"></circle>
+</svg>
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="text-base font-bold text-text-primary dark:text-gray-100">88%</span>
+</div>
+</div>
+<div>
+<p class="text-text-primary dark:text-gray-200 font-semibold">High Accuracy</p>
+<p class="text-text-secondary dark:text-gray-400 text-sm">Overall confidence for this analysis.</p>
+</div>
+</div>
+</section>
+</main>
+<input class="peer hidden" id="rag-bot-toggle" type="checkbox"/>
+<div class="fixed bottom-24 right-4 z-20 peer-checked:hidden">
+<label class="flex items-center justify-center size-14 bg-text-primary dark:bg-gray-200 rounded-full shadow-lg text-white dark:text-text-primary cursor-pointer" for="rag-bot-toggle">
+<span class="material-symbols-outlined text-2xl">chat_bubble</span>
+</label>
+</div>
+<div class="fixed inset-0 z-30 hidden bg-black/30 backdrop-blur-sm peer-checked:block"></div>
+<div class="fixed bottom-0 right-0 z-40 hidden w-full max-w-lg h-[85%] transform-gpu transition-transform duration-300 ease-in-out peer-checked:block">
+<div class="flex flex-col h-full bg-background-light dark:bg-gray-900 rounded-t-xl shadow-2xl">
+<div class="flex items-center justify-between p-4 border-b border-gray-200 dark:border-gray-700">
+<h3 class="text-lg font-bold font-heading text-text-primary dark:text-gray-100">RAG Assistant</h3>
+<label class="flex items-center justify-center size-8 rounded-full cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800" for="rag-bot-toggle">
+<span class="material-symbols-outlined text-text-secondary dark:text-gray-400">close</span>
+</label>
+</div>
+<div class="flex-1 p-4 space-y-4 overflow-y-auto">
+<div class="flex items-start gap-3">
+<div class="flex items-center justify-center size-8 rounded-full bg-primary/10 text-primary">
+<span class="material-symbols-outlined text-lg">smart_toy</span>
+</div>
+<div class="max-w-[75%]">
+<div class="bg-gray-100 dark:bg-gray-800 p-3 rounded-lg rounded-tl-none">
+<p class="text-sm text-text-secondary dark:text-gray-300">Hello! I'm here to help. How can I assist you with these results?</p>
+</div>
+</div>
+</div>
+<div class="flex justify-end">
+<div class="max-w-[75%]">
+<div class="bg-primary p-3 rounded-lg rounded-br-none">
+<p class="text-sm text-black">What does the high probability of pneumonia imply for a patient of this age?</p>
+</div>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<div class="flex items-center justify-center size-8 rounded-full bg-primary/10 text-primary shrink-0">
+<span class="material-symbols-outlined text-lg">smart_toy</span>
+</div>
+<div class="max-w-[75%]">
+<div class="bg-gray-100 dark:bg-gray-800 p-3 rounded-lg rounded-tl-none">
+<p class="text-sm text-text-secondary dark:text-gray-300 mb-2">For a 58-year-old male, a high probability of pneumonia suggests a significant lung infection that requires prompt medical attention. It's crucial to consider comorbidities and initiate appropriate antibiotic therapy based on clinical evaluation.</p>
+<div class="flex items-center justify-end">
+<button class="flex items-center justify-center size-6 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700">
+<span class="material-symbols-outlined text-base text-text-secondary dark:text-gray-400">volume_up</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="p-4 bg-background-light dark:bg-gray-900 border-t border-gray-200 dark:border-gray-700">
+<div class="flex items-center gap-2">
+<input class="flex-1 h-10 px-4 text-sm bg-gray-100 dark:bg-gray-800 border-transparent rounded-full focus:ring-primary focus:border-primary text-text-primary dark:text-gray-200 placeholder:text-text-secondary dark:placeholder:text-gray-500" placeholder="Type your question..." type="text"/>
+<button class="flex items-center justify-center size-10 rounded-full bg-primary text-black shrink-0">
+<span class="material-symbols-outlined">send</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<div class="fixed bottom-0 left-0 right-0 p-4 bg-background-light dark:bg-background-dark/80 backdrop-blur-sm border-t border-gray-200 dark:border-gray-800">
+<button class="flex h-12 w-full items-center justify-center gap-x-2 rounded-lg bg-primary px-6 shadow-md">
+<span class="material-symbols-outlined text-black">stethoscope</span>
+<p class="text-black text-base font-semibold leading-normal">Suggest Nearby Doctor</p>
+</button>
+</div>
+</div>
+
+</body></html>

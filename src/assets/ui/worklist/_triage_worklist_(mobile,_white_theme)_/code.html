@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Triage Worklist - AI Radiologist</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@700&amp;family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Raleway', sans-serif;
+        }
+    </style>
+<script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#007AFF",
+              "background-light": "#FFFFFF",
+              "background-dark": "#101922",
+              "text-light": "#212121",
+              "text-dark": "#E0E0E0",
+              "text-subtle-light": "#617589",
+              "text-subtle-dark": "#A0B3C4",
+              "border-light": "#E0E0E0",
+              "border-dark": "#2A3B4A",
+              "card-light": "#F6F7F8",
+              "card-dark": "#1A2836",
+              "priority-high": "#D93444",
+              "priority-medium": "#F5A623",
+              "priority-low": "#28A745",
+            },
+            fontFamily: {
+              "display": ["Raleway", "sans-serif"],
+              "body": ["Poppins", "sans-serif"]
+            },
+            borderRadius: {
+                "DEFAULT": "0.5rem", 
+                "lg": "0.75rem", 
+                "xl": "1rem", 
+                "full": "9999px"
+            },
+          },
+        },
+      }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-body">
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden antialiased text-text-light dark:text-text-dark">
+<!-- Top App Bar -->
+<header class="sticky top-0 z-10 flex items-center bg-background-light dark:bg-background-dark/80 backdrop-blur-sm p-4 pb-3 justify-between border-b border-border-light dark:border-border-dark">
+<h1 class="text-xl font-bold tracking-tight">Triage Worklist</h1>
+<button class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 w-12 bg-transparent text-text-light dark:text-text-dark">
+<span class="material-symbols-outlined text-2xl">tune</span>
+</button>
+</header>
+<!-- Main Content -->
+<main class="flex flex-col flex-1">
+<!-- Search and Filter Chips -->
+<div class="p-4 pb-2 bg-background-light dark:bg-background-dark">
+<div class="pb-3">
+<label class="flex flex-col min-w-40 h-12 w-full">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full">
+<div class="text-text-subtle-light dark:text-text-subtle-dark flex bg-card-light dark:bg-card-dark items-center justify-center pl-4 rounded-l-lg">
+<span class="material-symbols-outlined text-2xl">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-r-lg text-text-light dark:text-text-dark focus:outline-0 focus:ring-2 focus:ring-primary focus:ring-opacity-50 border-none bg-card-light dark:bg-card-dark h-full placeholder:text-text-subtle-light dark:placeholder:text-text-subtle-dark px-4 pl-2 text-base font-normal leading-normal" placeholder="Search by Patient or Case ID" value=""/>
+</div>
+</label>
+</div>
+<div class="flex gap-2.5 overflow-x-auto pb-2 -mx-4 px-4">
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-primary/20 dark:bg-primary/30 px-4">
+<p class="text-primary text-sm font-medium">Priority: STAT</p>
+<span class="material-symbols-outlined text-primary text-lg">close</span>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-card-light dark:bg-card-dark px-4">
+<p class="text-text-light dark:text-text-dark text-sm font-medium">Modality</p>
+<span class="material-symbols-outlined text-text-subtle-light dark:text-text-subtle-dark text-lg">arrow_drop_down</span>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-card-light dark:bg-card-dark px-4">
+<p class="text-text-light dark:text-text-dark text-sm font-medium">Date Range</p>
+<span class="material-symbols-outlined text-text-subtle-light dark:text-text-subtle-dark text-lg">arrow_drop_down</span>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-card-light dark:bg-card-dark px-4">
+<p class="text-text-light dark:text-text-dark text-sm font-medium">Anatomy</p>
+<span class="material-symbols-outlined text-text-subtle-light dark:text-text-subtle-dark text-lg">arrow_drop_down</span>
+</button>
+</div>
+</div>
+<!-- Study List -->
+<div class="flex flex-col gap-3 p-4 pt-2">
+<!-- List Item 1 - High Priority -->
+<div class="flex gap-3 bg-background-light dark:bg-background-dark border border-border-light dark:border-border-dark p-3.5 rounded-xl justify-between shadow-sm">
+<div class="flex items-start gap-3 w-full">
+<div class="w-1.5 h-16 shrink-0 rounded-full bg-priority-high"></div>
+<div class="flex flex-1 flex-col justify-center gap-1">
+<div class="flex justify-between items-start">
+<p class="text-text-light dark:text-text-dark text-base font-semibold leading-tight">Patient: John Doe</p>
+<p class="text-text-subtle-light dark:text-text-subtle-dark text-xs font-medium">Today, 10:45 AM</p>
+</div>
+<p class="text-text-subtle-light dark:text-text-subtle-dark text-sm font-normal">Case ID: 789-012 | Modality: CT Chest</p>
+<div class="flex items-center gap-2 mt-1.5">
+<p class="text-text-light dark:text-text-dark text-sm font-normal truncate">AI: Suspected pulmonary nodule.</p>
+<span class="text-xs font-semibold text-priority-high bg-priority-high/10 px-2 py-0.5 rounded-full">92% Conf.</span>
+</div>
+</div>
+<div class="flex flex-col gap-4 items-center justify-center shrink-0">
+<button class="text-primary"><span class="material-symbols-outlined">arrow_forward_ios</span></button>
+<button class="text-text-subtle-light dark:text-text-subtle-dark"><span class="material-symbols-outlined">person_add</span></button>
+</div>
+</div>
+</div>
+<!-- List Item 2 - Medium Priority -->
+<div class="flex gap-3 bg-background-light dark:bg-background-dark border border-border-light dark:border-border-dark p-3.5 rounded-xl justify-between shadow-sm">
+<div class="flex items-start gap-3 w-full">
+<div class="w-1.5 h-16 shrink-0 rounded-full bg-priority-medium"></div>
+<div class="flex flex-1 flex-col justify-center gap-1">
+<div class="flex justify-between items-start">
+<p class="text-text-light dark:text-text-dark text-base font-semibold leading-tight">Patient: Jane Smith</p>
+<p class="text-text-subtle-light dark:text-text-subtle-dark text-xs font-medium">Yesterday, 3:20 PM</p>
+</div>
+<p class="text-text-subtle-light dark:text-text-subtle-dark text-sm font-normal">Case ID: 456-789 | Modality: MRI Brain</p>
+<div class="flex items-center gap-2 mt-1.5">
+<p class="text-text-light dark:text-text-dark text-sm font-normal truncate">AI: No acute intracranial abnormality.</p>
+<span class="text-xs font-semibold text-priority-medium bg-priority-medium/10 px-2 py-0.5 rounded-full">98% Conf.</span>
+</div>
+</div>
+<div class="flex flex-col gap-4 items-center justify-center shrink-0">
+<button class="text-primary"><span class="material-symbols-outlined">arrow_forward_ios</span></button>
+<button class="text-text-subtle-light dark:text-text-subtle-dark"><span class="material-symbols-outlined">person_add</span></button>
+</div>
+</div>
+</div>
+<!-- List Item 3 - Low Priority -->
+<div class="flex gap-3 bg-background-light dark:bg-background-dark border border-border-light dark:border-border-dark p-3.5 rounded-xl justify-between shadow-sm">
+<div class="flex items-start gap-3 w-full">
+<div class="w-1.5 h-16 shrink-0 rounded-full bg-priority-low"></div>
+<div class="flex flex-1 flex-col justify-center gap-1">
+<div class="flex justify-between items-start">
+<p class="text-text-light dark:text-text-dark text-base font-semibold leading-tight">Patient: Robert Johnson</p>
+<p class="text-text-subtle-light dark:text-text-subtle-dark text-xs font-medium">02/28/2024</p>
+</div>
+<p class="text-text-subtle-light dark:text-text-subtle-dark text-sm font-normal">Case ID: 123-456 | Modality: X-Ray Hand</p>
+<div class="flex items-center gap-2 mt-1.5">
+<p class="text-text-light dark:text-text-dark text-sm font-normal truncate">AI: Possible hairline fracture.</p>
+<span class="text-xs font-semibold text-priority-low bg-priority-low/10 px-2 py-0.5 rounded-full">85% Conf.</span>
+</div>
+</div>
+<div class="flex flex-col gap-4 items-center justify-center shrink-0">
+<button class="text-primary"><span class="material-symbols-outlined">arrow_forward_ios</span></button>
+<button class="text-text-subtle-light dark:text-text-subtle-dark"><span class="material-symbols-outlined">person_add</span></button>
+</div>
+</div>
+</div>
+<!-- List Item 4 - Medium Priority -->
+<div class="flex gap-3 bg-background-light dark:bg-background-dark border border-border-light dark:border-border-dark p-3.5 rounded-xl justify-between shadow-sm">
+<div class="flex items-start gap-3 w-full">
+<div class="w-1.5 h-16 shrink-0 rounded-full bg-priority-medium"></div>
+<div class="flex flex-1 flex-col justify-center gap-1">
+<div class="flex justify-between items-start">
+<p class="text-text-light dark:text-text-dark text-base font-semibold leading-tight">Patient: Maria Garcia</p>
+<p class="text-text-subtle-light dark:text-text-subtle-dark text-xs font-medium">02/27/2024</p>
+</div>
+<p class="text-text-subtle-light dark:text-text-subtle-dark text-sm font-normal">Case ID: 321-654 | Modality: CT Abdomen</p>
+<div class="flex items-center gap-2 mt-1.5">
+<p class="text-text-light dark:text-text-dark text-sm font-normal truncate">AI: Findings consistent with appendicitis.</p>
+<span class="text-xs font-semibold text-priority-medium bg-priority-medium/10 px-2 py-0.5 rounded-full">95% Conf.</span>
+</div>
+</div>
+<div class="flex flex-col gap-4 items-center justify-center shrink-0">
+<button class="text-primary"><span class="material-symbols-outlined">arrow_forward_ios</span></button>
+<button class="text-text-subtle-light dark:text-text-subtle-dark"><span class="material-symbols-outlined">person_add</span></button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

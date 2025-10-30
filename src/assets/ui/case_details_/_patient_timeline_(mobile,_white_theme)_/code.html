@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Patient Timeline</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500&amp;family=Raleway:wght@700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#007AFF",
+              "background-light": "#FFFFFF",
+              "background-dark": "#101922", // Using a placeholder as per instructions, but UI is white-themed.
+            },
+            fontFamily: {
+              "display": ["Poppins", "sans-serif"],
+              "heading": ["Raleway", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings:
+            'FILL' 0,
+            'wght' 400,
+            'GRAD' 0,
+            'opsz' 24
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-display">
+<div class="relative flex h-auto min-h-screen w-full flex-col bg-background-light dark:bg-background-dark group/design-root overflow-x-hidden">
+<!-- Top App Bar -->
+<header class="sticky top-0 z-10 flex items-center bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-sm p-4 pb-2 justify-between border-b border-gray-200 dark:border-gray-800">
+<div class="flex size-10 shrink-0 items-center justify-center text-[#1D1D1F] dark:text-white">
+<span class="material-symbols-outlined text-2xl">arrow_back_ios_new</span>
+</div>
+<h1 class="font-heading text-[#1D1D1F] dark:text-white text-lg font-bold flex-1 text-center pr-10">Patient Timeline</h1>
+</header>
+<!-- Filter Controls -->
+<div class="px-4 pt-4 pb-2">
+<div class="flex gap-2 overflow-x-auto pb-2 -mx-4 px-4" style="scrollbar-width: none; -ms-overflow-style: none;">
+<div class="flex h-9 shrink-0 cursor-pointer items-center justify-center gap-x-2 rounded-full bg-primary px-4">
+<p class="text-white text-sm font-medium">All</p>
+</div>
+<div class="flex h-9 shrink-0 cursor-pointer items-center justify-center gap-x-2 rounded-full bg-[#F2F2F7] dark:bg-gray-700 px-4">
+<p class="text-[#3C3C43] dark:text-gray-300 text-sm font-medium">MRI</p>
+</div>
+<div class="flex h-9 shrink-0 cursor-pointer items-center justify-center gap-x-2 rounded-full bg-[#F2F2F7] dark:bg-gray-700 px-4">
+<p class="text-[#3C3C43] dark:text-gray-300 text-sm font-medium">CT</p>
+</div>
+<div class="flex h-9 shrink-0 cursor-pointer items-center justify-center gap-x-2 rounded-full bg-[#F2F2F7] dark:bg-gray-700 px-4">
+<p class="text-[#3C3C43] dark:text-gray-300 text-sm font-medium">X-ray</p>
+</div>
+<div class="flex h-9 shrink-0 cursor-pointer items-center justify-center gap-x-2 rounded-full bg-[#F2F2F7] dark:bg-gray-700 pl-3 pr-4">
+<span class="material-symbols-outlined text-[#3C3C43] dark:text-gray-300 text-lg">calendar_month</span>
+<p class="text-[#3C3C43] dark:text-gray-300 text-sm font-medium">Date Range</p>
+</div>
+</div>
+</div>
+<main class="flex flex-col flex-1 px-4">
+<!-- Section Header: October -->
+<h2 class="font-heading text-[#1D1D1F] dark:text-white text-lg font-bold pt-4 pb-2">October 2023</h2>
+<!-- Timeline Card Item -->
+<div class="flex items-center gap-4 bg-[#F2F2F7] dark:bg-gray-800 p-4 rounded-xl min-h-[72px] justify-between mb-3">
+<div class="flex items-start gap-4 w-full">
+<div class="text-primary flex items-center justify-center rounded-lg bg-primary/10 dark:bg-primary/20 shrink-0 size-12">
+<span class="material-symbols-outlined">radiology</span>
+</div>
+<div class="flex flex-col justify-center flex-1">
+<p class="text-[#1D1D1F] dark:text-white text-base font-medium leading-tight">MRI Brain w/o Contrast</p>
+<p class="text-[#3C3C43] dark:text-gray-300 text-sm leading-normal mt-1">Indication: Chronic headaches. Finding: No acute intracranial abnormality.</p>
+<p class="text-[#8A8A8E] dark:text-gray-400 text-xs font-medium mt-2">12 Oct 2023</p>
+</div>
+</div>
+<div class="shrink-0">
+<div class="text-[#3C3C43] dark:text-gray-400 flex size-7 items-center justify-center">
+<span class="material-symbols-outlined">chevron_right</span>
+</div>
+</div>
+</div>
+<!-- Section Header: September -->
+<h2 class="font-heading text-[#1D1D1F] dark:text-white text-lg font-bold pt-4 pb-2">September 2023</h2>
+<!-- Timeline Card Item -->
+<div class="flex items-center gap-4 bg-[#F2F2F7] dark:bg-gray-800 p-4 rounded-xl min-h-[72px] justify-between mb-3">
+<div class="flex items-start gap-4 w-full">
+<div class="text-primary flex items-center justify-center rounded-lg bg-primary/10 dark:bg-primary/20 shrink-0 size-12">
+<span class="material-symbols-outlined">science</span>
+</div>
+<div class="flex flex-col justify-center flex-1">
+<p class="text-[#1D1D1F] dark:text-white text-base font-medium leading-tight">CT Abdomen/Pelvis w/ Contrast</p>
+<p class="text-[#3C3C43] dark:text-gray-300 text-sm leading-normal mt-1">Indication: Abdominal pain. Finding: Unremarkable examination of the abdomen and pelvis.</p>
+<p class="text-[#8A8A8E] dark:text-gray-400 text-xs font-medium mt-2">21 Sep 2023</p>
+</div>
+</div>
+<div class="shrink-0">
+<div class="text-[#3C3C43] dark:text-gray-400 flex size-7 items-center justify-center">
+<span class="material-symbols-outlined">chevron_right</span>
+</div>
+</div>
+</div>
+<!-- Timeline Card Item -->
+<div class="flex items-center gap-4 bg-[#F2F2F7] dark:bg-gray-800 p-4 rounded-xl min-h-[72px] justify-between mb-3">
+<div class="flex items-start gap-4 w-full">
+<div class="text-primary flex items-center justify-center rounded-lg bg-primary/10 dark:bg-primary/20 shrink-0 size-12">
+<span class="material-symbols-outlined">medication</span>
+</div>
+<div class="flex flex-col justify-center flex-1">
+<p class="text-[#1D1D1F] dark:text-white text-base font-medium leading-tight">Follow-up Visit</p>
+<p class="text-[#3C3C43] dark:text-gray-300 text-sm leading-normal mt-1">Patient reports improvement in symptoms. Continue current treatment plan.</p>
+<p class="text-[#8A8A8E] dark:text-gray-400 text-xs font-medium mt-2">05 Sep 2023</p>
+</div>
+</div>
+<div class="shrink-0">
+<div class="text-[#3C3C43] dark:text-gray-400 flex size-7 items-center justify-center">
+<span class="material-symbols-outlined">chevron_right</span>
+</div>
+</div>
+</div>
+<!-- Empty State Example (can be un-commented to view) -->
+<!--
+            <div class="flex flex-col items-center justify-center text-center py-20 flex-1">
+                <div class="flex items-center justify-center size-20 rounded-full bg-[#F2F2F7] dark:bg-gray-800 mb-4">
+                    <span class="material-symbols-outlined text-4xl text-[#8A8A8E] dark:text-gray-500">folder_off</span>
+                </div>
+                <h3 class="font-heading text-[#1D1D1F] dark:text-white text-lg font-bold">No Studies Found</h3>
+                <p class="text-[#8A8A8E] dark:text-gray-400 mt-1 max-w-xs">There are no prior studies found for this patient, or your filters returned no results.</p>
+            </div>
+            -->
+</main>
+</div>
+</body></html>
