@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { initializeMockHistory } from '../utils/mockHistoryData';
 
 const SignIn = () => {
   const navigate = useNavigate();
@@ -14,6 +15,12 @@ const SignIn = () => {
     
     if (user) {
       localStorage.setItem('currentUser', JSON.stringify(user));
+      
+      // Initialize mock history for vishnu@gmail.com on first login
+      if (email === 'vishnu@gmail.com') {
+        initializeMockHistory(email);
+      }
+      
       navigate('/dashboard');
     } else {
       alert('Invalid email or password!');

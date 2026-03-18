@@ -64,14 +64,9 @@ const Dashboard = () => {
     <div className="flex min-h-screen flex-col bg-white">
       {/* Header */}
       <header className="flex items-center justify-between border-b border-gray-200 px-6 py-4">
-        <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-600">
-            <span className="material-symbols-outlined text-white text-xl">health_and_safety</span>
-          </div>
-          <div>
-            <h1 className="text-xl font-bold tracking-tight text-gray-900">{t.dashboard}</h1>
-            <p className="text-sm text-gray-600">{t.welcomeBack}, {currentUser.fullName || 'User'}</p>
-          </div>
+        <div>
+          <h1 className="text-xl font-bold tracking-tight text-gray-900">{t.dashboard}</h1>
+          <p className="text-sm text-gray-600">{t.welcomeBack}, {currentUser.fullName || 'User'}</p>
         </div>
         <button
           onClick={() => navigate('/settings')}

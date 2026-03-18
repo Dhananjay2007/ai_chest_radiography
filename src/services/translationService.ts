@@ -69,33 +69,6 @@ class TranslationService {
   }
 
   /**
-   * Translate text using LibreTranslate (Free, no API key)
-   */
-  private async translateWithLibre(text: string, targetLang: string): Promise<string> {
-    const url = 'https://libretranslate.com/translate';
-    
-    const response = await fetch(url, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        q: text,
-        source: 'en',
-        target: targetLang,
-        format: 'text'
-      })
-    });
-
-    if (!response.ok) {
-      throw new Error(`LibreTranslate API error: ${response.statusText}`);
-    }
-
-    const data = await response.json();
-    return data.translatedText;
-  }
-
-  /**
    * Main translation method with fallbacks
    * Priority: Dictionary → Cache → Google API → Return Original
    */

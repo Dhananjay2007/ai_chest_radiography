@@ -110,8 +110,8 @@ class GoogleMapsService {
   }
 
   // Determine specialization based on place types and keywords
-  private determineSpecialization(place: PlaceResult): string {
-    const name = place.name.toLowerCase();
+  private determineSpecialization(place: PlaceResult | google.maps.places.PlaceResult): string {
+    const name = (place.name || '').toLowerCase();
     
     if (name.includes('pulmonologist') || name.includes('pulmonary') || name.includes('respiratory')) {
       return 'Pulmonologist';
@@ -170,15 +170,18 @@ class GoogleMapsService {
       this.placesService.nearbySearch(request, (results, status) => {
         if (status === google.maps.places.PlacesServiceStatus.OK && results) {
           const doctors: NearbyDoctor[] = results.slice(0, 10).map((place, index) => {
+            const lat = place.geometry?.location?.lat?.() ?? 0;
+            const lng = place.geometry?.location?.lng?.() ?? 0;
+            
             const distance = this.calculateDistance(
               latitude,
               longitude,
-              place.geometry!.location.lat(),
-              place.geometry!.location.lng()
+              lat,
+              lng
             );
 
             return {
-              id: place.place_id || `doctor-${index}`,
+              id: place.place_id ?? `doctor-${index}`,
               name: place.name || 'Unknown Doctor',
               specialization: this.determineSpecialization(place),
               hospital: place.vicinity || place.name || 'Unknown Hospital',
@@ -193,8 +196,8 @@ class GoogleMapsService {
               address: place.formatted_address || place.vicinity || 'Address not available',
               image: index % 2 === 0 ? '👨‍⚕️' : '👩‍⚕️',
               consultationFee: `₹${Math.floor(Math.random() * 500) + 300}`,
-              lat: place.geometry!.location.lat(),
-              lng: place.geometry!.location.lng()
+              lat: lat,
+              lng: lng
             };
           });
 
@@ -246,6 +249,11 @@ class GoogleMapsService {
     destLat: number,
     destLng: number
   ): string {
+    // Validate coordinates are numbers
+    if (!isFinite(originLat) || !isFinite(originLng) || !isFinite(destLat) || !isFinite(destLng)) {
+      console.warn('Invalid coordinates for directions:', { originLat, originLng, destLat, destLng });
+      return 'https://maps.google.com';
+    }
     return `https://www.google.com/maps/dir/?api=1&origin=${originLat},${originLng}&destination=${destLat},${destLng}&travelmode=driving`;
   }
 }

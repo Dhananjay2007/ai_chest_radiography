@@ -45,9 +45,30 @@ const UploadImages = () => {
             if (newFiles.length === target.files!.length) {
               setFiles(prev => [...prev, ...newFiles]);
               
-              // Store files in localStorage
-              const storedFiles = JSON.parse(localStorage.getItem('uploadedImages') || '[]');
-              localStorage.setItem('uploadedImages', JSON.stringify([...storedFiles, ...newFiles]));
+              // Store files with error handling for quota
+              try {
+                const storedFiles = JSON.parse(localStorage.getItem('uploadedImages') || '[]');
+                const allFiles = [...storedFiles, ...newFiles];
+                
+                // Try to store, but catch quota errors
+                localStorage.setItem('uploadedImages', JSON.stringify(allFiles));
+              } catch (error) {
+                if (error instanceof DOMException && error.name === 'QuotaExceededError') {
+                  console.warn('⚠️ Storage quota exceeded. Clearing old data...');
+                  
+                  // Clear old data and try again with just new files
+                  localStorage.removeItem('uploadedImages');
+                  try {
+                    localStorage.setItem('uploadedImages', JSON.stringify(newFiles));
+                    console.log('✅ Stored new files after clearing old data');
+                  } catch (retryError) {
+                    console.error('❌ Still quota exceeded. Images too large for localStorage.');
+                    alert('Warning: Images are too large to store locally. They will be kept in memory for this session only.');
+                  }
+                } else {
+                  console.error('Storage error:', error);
+                }
+              }
             }
           };
           reader.readAsDataURL(file);
@@ -61,8 +82,12 @@ const UploadImages = () => {
     const updatedFiles = files.filter(file => file.id !== id);
     setFiles(updatedFiles);
     
-    // Update localStorage
-    localStorage.setItem('uploadedImages', JSON.stringify(updatedFiles));
+    // Update localStorage with error handling
+    try {
+      localStorage.setItem('uploadedImages', JSON.stringify(updatedFiles));
+    } catch (error) {
+      console.warn('Could not update localStorage:', error);
+    }
   };
 
   const handleContinue = () => {

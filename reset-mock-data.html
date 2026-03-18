@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reset Mock Data - vishnu@gmail.com</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+        
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+        
+        .info-box {
+            background: #f0f4ff;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            margin-bottom: 25px;
+            border-radius: 8px;
+        }
+        
+        .info-box h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+        
+        .info-box ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .info-box li {
+            color: #555;
+            margin: 8px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .info-box li:before {
+            content: "📌";
+            position: absolute;
+            left: 0;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+        
+        button {
+            flex: 1;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn-clear {
+            background: #ef4444;
+            color: white;
+        }
+        
+        .btn-clear:hover {
+            background: #dc2626;
+        }
+        
+        .btn-reset {
+            background: #10b981;
+            color: white;
+        }
+        
+        .btn-reset:hover {
+            background: #059669;
+        }
+        
+        .btn-check {
+            background: #3b82f6;
+            color: white;
+        }
+        
+        .btn-check:hover {
+            background: #2563eb;
+        }
+        
+        .status {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 14px;
+            display: none;
+        }
+        
+        .status.show {
+            display: block;
+        }
+        
+        .status.success {
+            background: #d1fae5;
+            color: #065f46;
+            border-left: 4px solid #10b981;
+        }
+        
+        .status.error {
+            background: #fee2e2;
+            color: #991b1b;
+            border-left: 4px solid #ef4444;
+        }
+        
+        .status.info {
+            background: #dbeafe;
+            color: #1e40af;
+            border-left: 4px solid #3b82f6;
+        }
+        
+        .warning-box {
+            background: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 8px;
+            font-size: 13px;
+            color: #92400e;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🗂️ Mock Data Manager</h1>
+        <p class="subtitle">For user: <strong>vishnu@gmail.com</strong></p>
+        
+        <div class="info-box">
+            <h3>📋 Mock History Contains:</h3>
+            <ul>
+                <li>2 COVID-19 detection records (2 & 5 days ago)</li>
+                <li>2 Thyroid condition records (12 & 18 days ago)</li>
+                <li>1 Normal chest X-ray (25 days ago)</li>
+            </ul>
+        </div>
+        
+        <div class="button-group">
+            <button class="btn-check" onclick="checkHistory()">
+                <span>🔍</span> Check History
+            </button>
+            <button class="btn-clear" onclick="clearHistory()">
+                <span>🗑️</span> Clear All
+            </button>
+            <button class="btn-reset" onclick="resetToMock()">
+                <span>🔄</span> Reset to Mock
+            </button>
+        </div>
+        
+        <div id="status" class="status"></div>
+        
+        <div class="warning-box">
+            ⚠️ <strong>Note:</strong> These actions only affect the browser's localStorage. New scans will automatically stack on top of the mock data.
+        </div>
+    </div>
+
+    <script>
+        function showStatus(message, type = 'info') {
+            const statusDiv = document.getElementById('status');
+            statusDiv.className = `status show ${type}`;
+            statusDiv.innerHTML = message;
+            
+            if (type === 'success' || type === 'error') {
+                setTimeout(() => {
+                    statusDiv.classList.remove('show');
+                }, 5000);
+            }
+        }
+
+        function checkHistory() {
+            try {
+                const history = JSON.parse(localStorage.getItem('analysisHistory') || '[]');
+                
+                if (history.length === 0) {
+                    showStatus('📭 No history found. Click "Reset to Mock" to initialize.', 'info');
+                } else {
+                    let html = `<strong>📊 Found ${history.length} records:</strong><br><br>`;
+                    history.forEach((record, index) => {
+                        const date = new Date(record.date).toLocaleDateString();
+                        const finding = record.findings[0]?.label || 'Unknown';
+                        html += `${index + 1}. ${date} - ${finding}<br>`;
+                    });
+                    showStatus(html, 'info');
+                }
+            } catch (error) {
+                showStatus('❌ Error reading history: ' + error.message, 'error');
+            }
+        }
+
+        function clearHistory() {
+            if (!confirm('⚠️ Clear ALL history for vishnu@gmail.com?\n\nThis will remove all analysis records from localStorage.')) {
+                return;
+            }
+            
+            try {
+                localStorage.removeItem('analysisHistory');
+                localStorage.removeItem('mockHistoryInitialized');
+                showStatus('✅ History cleared successfully!<br>Click "Reset to Mock" to restore default data.', 'success');
+            } catch (error) {
+                showStatus('❌ Error clearing history: ' + error.message, 'error');
+            }
+        }
+
+        function resetToMock() {
+            try {
+                const now = Date.now();
+                const dayMs = 24 * 60 * 60 * 1000;
+
+                const mockHistory = [
+                    // COVID-19 cases
+                    {
+                        id: `MOCK-${now - 2 * dayMs}`,
+                        userId: 'vishnu@gmail.com',
+                        patientName: 'Vishnu',
+                        date: new Date(now - 2 * dayMs).toISOString(),
+                        findings: [{
+                            label: 'COVID-19 Detection (1/1 images)',
+                            probability: 87,
+                            severity: 'high',
+                            location: '1 of 1 images analyzed'
+                        }],
+                        confidence: 87,
+                        status: 'completed',
+                        imageCount: 1,
+                        notes: 'Patient reports fever, dry cough, and difficulty breathing for 3 days.'
+                    },
+                    {
+                        id: `MOCK-${now - 5 * dayMs}`,
+                        userId: 'vishnu@gmail.com',
+                        patientName: 'Vishnu',
+                        date: new Date(now - 5 * dayMs).toISOString(),
+                        findings: [{
+                            label: 'COVID-19 Detection (2/2 images)',
+                            probability: 92,
+                            severity: 'high'
+                        }],
+                        confidence: 92,
+                        status: 'completed',
+                        imageCount: 2,
+                        notes: 'Follow-up scan. Patient on Remdesivir and Dexamethasone.'
+                    },
+                    
+                    // Thyroid cases
+                    {
+                        id: `MOCK-${now - 12 * dayMs}`,
+                        userId: 'vishnu@gmail.com',
+                        patientName: 'Vishnu',
+                        date: new Date(now - 12 * dayMs).toISOString(),
+                        findings: [
+                            {
+                                label: 'Thyroid Nodule Detected',
+                                probability: 78,
+                                severity: 'medium'
+                            },
+                            {
+                                label: 'Possible Thyroid Dysfunction',
+                                probability: 65,
+                                severity: 'medium'
+                            }
+                        ],
+                        confidence: 72,
+                        status: 'completed',
+                        imageCount: 1,
+                        notes: 'Thyroid ultrasound. Patient reports fatigue and palpitations.'
+                    },
+                    {
+                        id: `MOCK-${now - 18 * dayMs}`,
+                        userId: 'vishnu@gmail.com',
+                        patientName: 'Vishnu',
+                        date: new Date(now - 18 * dayMs).toISOString(),
+                        findings: [{
+                            label: 'Enlarged Thyroid Gland',
+                            probability: 82,
+                            severity: 'medium'
+                        }],
+                        confidence: 82,
+                        status: 'completed',
+                        imageCount: 2,
+                        notes: 'Initial thyroid assessment. Goiter suspected.'
+                    },
+                    
+                    // Normal case
+                    {
+                        id: `MOCK-${now - 25 * dayMs}`,
+                        userId: 'vishnu@gmail.com',
+                        patientName: 'Vishnu',
+                        date: new Date(now - 25 * dayMs).toISOString(),
+                        findings: [{
+                            label: 'No Significant Pathology Detected',
+                            probability: 95,
+                            severity: 'low'
+                        }],
+                        confidence: 95,
+                        status: 'completed',
+                        imageCount: 1,
+                        notes: 'Routine annual chest X-ray. No acute findings.'
+                    }
+                ];
+
+                localStorage.setItem('analysisHistory', JSON.stringify(mockHistory));
+                localStorage.setItem('mockHistoryInitialized', 'true');
+                showStatus('✅ Mock data restored successfully!<br>5 records initialized for vishnu@gmail.com<br><br>✨ Records include:<br>• 2 COVID-19 detections (high severity)<br>• 2 Thyroid cases (medium severity)<br>• 1 Normal scan (low severity)', 'success');
+            } catch (error) {
+                showStatus('❌ Error resetting history: ' + error.message, 'error');
+            }
+        }
+
+        // Auto-check on page load
+        window.addEventListener('DOMContentLoaded', checkHistory);
+    </script>
+</body>
+</html>

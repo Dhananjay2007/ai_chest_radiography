@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clear Storage - Debug Tool</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        .storage-info {
+            background: #f9f9f9;
+            padding: 15px;
+            border-left: 4px solid #2563eb;
+            margin: 15px 0;
+            border-radius: 4px;
+            font-size: 14px;
+            font-family: monospace;
+        }
+        button {
+            background: #dc2626;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px 5px 10px 0;
+            transition: background 0.2s;
+        }
+        button:hover {
+            background: #b91c1c;
+        }
+        button.success {
+            background: #16a34a;
+        }
+        button.success:hover {
+            background: #15803d;
+        }
+        .status {
+            padding: 15px;
+            border-radius: 6px;
+            margin: 15px 0;
+            display: none;
+        }
+        .status.show {
+            display: block;
+        }
+        .status.success {
+            background: #dcfce7;
+            color: #166534;
+            border: 1px solid #86efac;
+        }
+        .status.error {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fca5a5;
+        }
+        .status.info {
+            background: #dbeafe;
+            color: #1e40af;
+            border: 1px solid #93c5fd;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧹 Storage Cleanup & Debug Tool</h1>
+        
+        <div class="storage-info" id="storageInfo">
+            <h3>📊 Current Storage Usage:</h3>
+            <div id="storageDetails">Loading...</div>
+        </div>
+
+        <div class="status" id="status"></div>
+
+        <div style="margin: 20px 0;">
+            <h3>Quick Actions:</h3>
+            <button class="success" onclick="viewStorage()">📋 View All Storage</button>
+            <button onclick="clearlocalStorage()">🗑️ Clear localStorage</button>
+            <button onclick="clearSessionStorage()">🗑️ Clear sessionStorage</button>
+            <button onclick="clearAll()">🗑️ Clear ALL Storage</button>
+            <button onclick="location.reload()">🔄 Reload Page</button>
+        </div>
+
+        <div style="margin-top: 30px; padding: 15px; background: #f0f9ff; border-left: 4px solid #0284c7; border-radius: 4px;">
+            <h3>ℹ️ Storage Info</h3>
+            <ul style="margin: 10px 0; padding-left: 20px;">
+                <li><strong>localStorage:</strong> Persistent, ~5-10MB per domain, survives page close</li>
+                <li><strong>sessionStorage:</strong> Temporary, ~5-10MB per tab, cleared on tab close</li>
+                <li><strong>What we store:</strong>
+                    <ul>
+                        <li>localStorage: Analysis history, user info, results</li>
+                        <li>sessionStorage: Images (base64), clinical notes (temporary only)</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        function getStorageSize(storage) {
+            let total = 0;
+            for (let key in storage) {
+                if (storage.hasOwnProperty(key)) {
+                    total += storage[key].length + key.length;
+                }
+            }
+            return (total / 1024).toFixed(2); // KB
+        }
+
+        function formatBytes(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return Math.round((bytes / Math.pow(k, i)) * 100) / 100 + ' ' + sizes[i];
+        }
+
+        function updateStorageInfo() {
+            const localSize = getStorageSize(localStorage);
+            const sessionSize = getStorageSize(sessionStorage);
+            
+            let html = `
+                <p><strong>localStorage:</strong> ${localSize} KB (${localStorage.length} items)</p>
+                <p><strong>sessionStorage:</strong> ${sessionSize} KB (${sessionStorage.length} items)</p>
+                <hr style="margin: 10px 0; border: none; border-top: 1px solid #ddd;">
+            `;
+
+            if (localStorage.length > 0) {
+                html += '<p><strong>localStorage keys:</strong></p><ul style="font-size: 12px;">';
+                for (let key in localStorage) {
+                    if (localStorage.hasOwnProperty(key)) {
+                        const size = localStorage[key].length;
+                        html += `<li>${key}: ${formatBytes(size)}</li>`;
+                    }
+                }
+                html += '</ul>';
+            }
+
+            if (sessionStorage.length > 0) {
+                html += '<p><strong>sessionStorage keys:</strong></p><ul style="font-size: 12px;">';
+                for (let key in sessionStorage) {
+                    if (sessionStorage.hasOwnProperty(key)) {
+                        const size = sessionStorage[key].length;
+                        html += `<li>${key}: ${formatBytes(size)}</li>`;
+                    }
+                }
+                html += '</ul>';
+            }
+
+            document.getElementById('storageDetails').innerHTML = html;
+        }
+
+        function showStatus(message, type) {
+            const status = document.getElementById('status');
+            status.textContent = message;
+            status.className = `status show ${type}`;
+            setTimeout(() => {
+                status.classList.remove('show');
+            }, 5000);
+        }
+
+        function viewStorage() {
+            console.clear();
+            console.log('=== localStorage ===');
+            for (let key in localStorage) {
+                if (localStorage.hasOwnProperty(key)) {
+                    const value = localStorage[key];
+                    console.log(`${key}:`, value.substring(0, 200) + (value.length > 200 ? '...' : ''));
+                }
+            }
+            console.log('\n=== sessionStorage ===');
+            for (let key in sessionStorage) {
+                if (sessionStorage.hasOwnProperty(key)) {
+                    const value = sessionStorage[key];
+                    console.log(`${key}:`, value.substring(0, 200) + (value.length > 200 ? '...' : ''));
+                }
+            }
+            showStatus('✅ Storage contents logged to console. Check browser DevTools → Console', 'info');
+        }
+
+        function clearlocalStorage() {
+            localStorage.clear();
+            updateStorageInfo();
+            showStatus('✅ localStorage cleared!', 'success');
+        }
+
+        function clearSessionStorage() {
+            sessionStorage.clear();
+            updateStorageInfo();
+            showStatus('✅ sessionStorage cleared!', 'success');
+        }
+
+        function clearAll() {
+            if (confirm('⚠️ This will clear ALL browser storage. Continue?')) {
+                localStorage.clear();
+                sessionStorage.clear();
+                updateStorageInfo();
+                showStatus('✅ All storage cleared! Reload the app to start fresh.', 'success');
+            }
+        }
+
+        // Update storage info on page load
+        updateStorageInfo();
+        setInterval(updateStorageInfo, 2000); // Update every 2 seconds
+    </script>
+</body>
+</html>
