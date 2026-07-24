@@ -11,3 +11,4 @@ google-cloud-vision==3.4.4
 opencv-python>=4.9.0
 torch>=2.2.0
 torchvision>=0.17.0
+gunicorn==23.0.0
