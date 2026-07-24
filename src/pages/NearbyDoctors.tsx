@@ -39,7 +39,7 @@ const NearbyDoctors = () => {
   const [selectedSlot, setSelectedSlot] = useState<string>('');
   const [patientNotes, setPatientNotes] = useState('');
   const [doctors, setDoctors] = useState<Doctor[]>([]);
-  const [useGoogleMaps, setUseGoogleMaps] = useState(false);
+  const [, setUseGoogleMaps] = useState(false);
   
   const [t, setT] = useState({
     nearbySpecialists: 'Nearby Specialists',
